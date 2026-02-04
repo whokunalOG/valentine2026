@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Only For You 🕯️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital@1&family=Poppins:wght@300;500&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  background: radial-gradient(circle at center, #1a0f14, #000);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  color: #f5e6d3;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Candle glow */
+body::before {
+  content: "";
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(255,180,90,0.35), transparent 70%);
+  animation: flicker 4s infinite alternate;
+}
+
+@keyframes flicker {
+  0% { opacity: 0.6; transform: scale(1); }
+  100% { opacity: 0.9; transform: scale(1.06); }
+}
+
+.card {
+  position: relative;
+  background: rgba(20, 10, 10, 0.75);
+  border-radius: 24px;
+  padding: 40px 30px;
+  width: 90%;
+  max-width: 430px;
+  text-align: center;
+  box-shadow: 0 0 60px rgba(255,140,60,0.35);
+  z-index: 2;
+  animation: fadeIn 2s ease;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  margin-bottom: 18px;
+  color: #ffd7a0;
+}
+
+input {
+  width: 85%;
+  padding: 12px;
+  border-radius: 20px;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+#shayari {
+  font-size: 17px;
+  line-height: 1.9;
+  min-height: 190px;
+  color: #f3e8d8;
+}
+
+button {
+  margin-top: 25px;
+  padding: 14px 34px;
+  border-radius: 30px;
+  border: 1px solid #ffd7a0;
+  background: transparent;
+  color: #ffd7a0;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #ffd7a0;
+  color: #2b150a;
+  transform: scale(1.05);
+}
+
+/* Floating embers */
+.embers span {
+  position: absolute;
+  bottom: -10px;
+  color: rgba(255,200,120,0.8);
+  font-size: 12px;
+  animation: rise linear infinite;
+}
+
+@keyframes rise {
+  0% { transform: translateY(0) scale(0.6); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/10/03/audio_9b9a2cfe8c.mp3?filename=romantic-piano-ambient-125204.mp3" type="audio/mpeg">
+</audio>
+
+<div class="embers"></div>
+
+<div class="card">
+  <h1>A Quiet Confession 🕯️</h1>
+  <input id="nameInput" placeholder="Enter her name 🤍" />
+  <p id="shayari"></p>
+  <button onclick="start()">Begin 💫</button>
+</div>
+
+<script>
+let lines = [];
+let i = 0, j = 0;
+const box = document.getElementById("shayari");
+
+function start() {
+  const name = document.getElementById("nameInput").value || "Tum";
+  document.getElementById("bgMusic").play();
+  box.innerHTML = "";
+  i = 0; j = 0;
+
+  lines = [
+    "Kuch ehsaas shor nahi karte,",
+    "bas dheere se dil tak pahunch jaate hain…",
+    "",
+    name + ", jab tum paas hoti ho,",
+    "toh waqt thoda sa ruk jaata hai.",
+    "",
+    "Tumhari muskurahat,",
+    "mere din ka sabse sukoon bhara hissa ban chuki hai.",
+    "",
+    "Na koi dabaav,",
+    "na koi jawaab ki majboori…",
+    "",
+    "Bas sach keh raha hoon—",
+    "mujhe tum bohot pasand ho 🤍",
+    "",
+   
+  ];
+
+  typeText();
+}
+
+function typeText() {
+  if (i < lines.length) {
+    if (j < lines[i].length) {
+      box.innerHTML += lines[i][j];
+      j++;
+      setTimeout(typeText, 45);
+    } else {
+      box.innerHTML += "<br/>";
+      i++;
+      j = 0;
+      setTimeout(typeText, 400);
+    }
+  }
+}
+
+function ember() {
+  const e = document.createElement("span");
+  e.innerHTML = "✦";
+  e.style.left = Math.random() * 100 + "vw";
+  e.style.animationDuration = 6 + Math.random() * 6 + "s";
+  document.querySelector(".embers").appendChild(e);
+  setTimeout(() => e.remove(), 12000);
+}
+
+setInterval(ember, 320);
+</script>
+
+</body>
+</html>
